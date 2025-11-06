@@ -1,0 +1,189 @@
+
+
+/*how everything looks — colors, layout, spacing, fonts, and hover effects*/
+
+*, *::before, *::after { box-sizing: border-box; } /* box-sizing helps padding and borders not mess with width */
+html, body { margin: 0; padding: 0; } /* reset default margin/padding */
+
+:root{
+  --bg: #0f172a;
+  --panel: #111827;
+  --card: #0b1220;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #1f2937;
+  --brand: #60a5fa;
+  --brand-strong: #3b82f6;
+  --radius: 14px;
+}
+
+body{
+  background: radial-gradient(1000px 600px at 10% -10%, #0b1220 10%, transparent 60%),
+              radial-gradient(1000px 600px at 90% -10%, #112142 10%, transparent 60%),
+              var(--bg);
+  color: var(--text); /*Variables (--bg, --text) store theme colors for reuse*/
+  line-height: 1.6;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Headings (font pairing) */
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.2; margin: 0 0 .5rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--brand); text-decoration: none; }
+a:focus { outline: 2px solid var(--brand-strong); outline-offset: 2px; }
+
+/* Layout classes */
+.container { width: min(1100px, 92%); margin: 0 auto; }
+.page { padding: 2rem 0 3rem; }
+
+.site-header{ /* Creates a dark bar at the top with white links. */
+  background: rgba(17,24,39,.8);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+/* On hover, each link changes color slightly. */
+.site-header{
+  position: sticky; top: 0; z-index: 50;
+}
+
+.nav{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 0;
+}
+
+.brand{ font-weight: 700; letter-spacing: .3px; }
+
+.nav-menu{
+  list-style: none; margin: 0; padding: .25rem;  /* padding breathing room */
+  display: flex; gap: .5rem;
+  background: #333; border-radius: 10px; border: 1px solid var(--border);
+}
+.nav-item{ display: inline-flex; }
+.nav-link{
+  display: block; color: #fff; text-align: center;
+  padding: .6rem .9rem; border-radius: 8px;
+}
+
+/* Hover */
+.nav-link:hover { background: rgba(255,255,255,.15); color: #fff; }
+.nav-link:active { transform: translateY(1px); }
+
+/* Cards */
+.card{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+}
+section + section{ margin-top: 2rem; } /* margins between sections */
+
+/* Buttons */ /*Green is default, but you can reuse .red or .blue for others. The transition makes hover animations smooth.*/
+.action-button{
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 10px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 6px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all .2s ease;
+}
+.action-button:hover{
+  background-color: #3e8e41;
+  box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+.action-button.red{ background-color: #f44336; }
+.action-button.red:hover{ background-color: #da190b; }
+.action-button.blue{ background-color: #008CBA; }
+.action-button.blue:hover{ background-color: #006080; }
+.action-button.outline{
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border);
+}
+.action-button.outline:hover{
+  border-color: var(--brand-strong);
+}
+
+/* Keep buttons lined up nicely */
+.button-row{ margin-top: .75rem; display: flex; flex-wrap: wrap; }
+
+/* Carousel Hides all slides by default. JS will show one at a time. .prev and .next buttons overlay the images. */
+.carousel-container{
+  width: min(680px, 100%);
+  margin: 0 auto;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0b1220;
+}
+.carousel-slide{ display: none; }
+.carousel-slide img{ display: block; width: 70%; height: auto; }
+
+.prev, .next{
+  cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%);
+  padding: 12px 14px; color: white; font-weight: bold; font-size: 18px;
+  border-radius: 10px; user-select: none; border: 0; background: rgba(0,0,0,.35);
+}
+.prev{ left: 8px; }
+.next{ right: 8px; }
+.prev:hover, .next:hover{ background: rgba(0,0,0,.6); }
+
+.dot-container{ text-align: center; padding: 10px 0 14px; }
+.dot{
+  cursor: pointer; height: 12px; width: 12px; margin: 0 4px;
+  background: #bbb; border-radius: 50%; display: inline-block;
+  transition: background-color .2s ease, transform .2s ease;
+  border: 0;
+}
+.dot:hover{ background: #999; transform: scale(1.05); }
+.dot.active{ background: #717171; }
+
+/* Modal Hidden by default. Appears as a centered white box when opened. */
+.modal{
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background-color: rgba(0,0,0,.4);
+}
+.modal[aria-hidden="false"]{ display: block; }
+.modal-content{
+  margin: 10% auto; width: min(640px, 92%);
+}
+.close{
+  appearance: none; background: transparent; border: 0;
+  color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;
+}
+.close:hover, .close:focus{ color: #fff; }
+
+
+
+/* Footer */
+.site-footer{
+  margin-top: 3rem; border-top: 1px solid var(--border);
+  background: rgba(17,24,39,.6);
+  padding: 1rem 0; color: var(--muted);
+}
+
+/* Responsive nav */
+@media (max-width: 600px){
+  .nav-menu{ flex-wrap: wrap; gap: 0; }
+  .nav-link{ border-radius: 0; }
+}
+
+/* border demo */
+/* Override all image rules for profile photo */
+img.profile-pic {
+  width: 110px !important;
+  height: 110px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto .75rem;
+  border: 2px solid var(--border);
+  background: linear-gradient(180deg, #0e172a, #111827);
+}

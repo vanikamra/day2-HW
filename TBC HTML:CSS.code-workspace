@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"name": "TBC HTML:CSS",
+			"path": "../TBC HTML:CSS"
+		},
+		{
+			"name": "day2",
+			"path": "."
+		},
+		{
+			"name": "day1",
+			"path": "../day1"
+		},
+		{
+			"name": "newProject",
+			"path": "../newProject"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "day2"
+	}
+}

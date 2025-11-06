@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /> <!-- Primary Meta Tags -->
+  <title>Vani Kamra | My Web Portfolio</title> <!-- Secondary Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" /> <!-- SEO Meta Tags -->
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> <!--Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!--Preconnect to Google Fonts Static -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"> <!--Display Fonts -->
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/styles.css" /> <!-- Custom Stylesheet -->
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="site-header"> <!-- Navigation Bar -->
+    <nav class="nav container"> <!-- Navigation Container -->
+      <a class="brand" href="#">Vani's Website</a> <!-- Brand Logo / Name -->
+      <ul class="nav-menu"> <!-- Navigation Links -->
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li> <!-- Navigation Item -->
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li> <!-- Navigation Item -->
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li> <!-- Navigation Item -->
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li> <!-- Navigation Item -->
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero / Buttons  -->
+  <main class="container page"> <!-- Main Content Container -->
+    <section id="home" class="hero card"> <!-- Hero Section --><!--introduces your page; card applies a styled box look (background, border, shadow)-->
+      <h1>Check out Components</h1>
+      <p>Buttons, a modal, and a content carousel.</p>
+
+      <div class="button-row">
+        <button class="action-button" data-alert="Button 1 clicked!">Try Demo</button>
+        <button class="action-button red" id="addToCartBtn">Add Project</button>
+        <button class="action-button blue" id="confirmBtn">Submit</button>
+        <button class="action-button outline" id="openModal">Read More</button>
+      </div>
+    </section>
+
+    <!-- Carousel (image slider); multiple divs with images and navigation buttons; dot shows active slide; prev/next buttons switch slides -->
+    <section id="projects" class="card">
+      <h2>Content Carousel</h2>
+
+      <div class="carousel-container" aria-roledescription="carousel">
+        <div class="carousel-slide">
+          <img src="screenshot1.png" alt="Project screenshot 1">
+        </div>
+        <div class="carousel-slide">
+          <img src="screenshot2.png" alt="Project screenshot 2">
+        </div>
+        <div class="carousel-slide">
+          <img src="screenshot3.png" alt="Project screenshot 3">
+        </div>
+
+        <button class="prev" aria-label="Previous slide" data-dir="-1">&#10094;</button>
+        <button class="next" aria-label="Next slide" data-dir="1">&#10095;</button>
+
+        <div class="dot-container" role="tablist" aria-label="Choose slide">
+          <button class="dot" data-slide="1" role="tab" aria-selected="true" aria-controls="slide-1"></button>
+          <button class="dot" data-slide="2" role="tab" aria-selected="false" aria-controls="slide-2"></button>
+          <button class="dot" data-slide="3" role="tab" aria-selected="false" aria-controls="slide-3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- border/padding/margin demo -->
+    <section id="about" class="card profile">
+      <h2>About Me</h2>
+      <img class="profile-pic" src="IMG_6392.jpeg"
+      alt="Vani Kamra"
+      style="width:110px;height:110px;border-radius:50%;object-fit:cover;">
+      <p>Hello! I build things for the web.</p>
+    </section>
+  </main>
+
+  <!-- Modal, hidden by default; appears when triggered through JS, inside is modal content with close button and action buttons -->
+  <div id="myModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-content card" role="document">
+      <button class="close" aria-label="Close modal">&times;</button>
+      <h3 id="modalTitle">Quick Note</h3>
+      <p>This is just some placeholder text.</p>
+      <div class="button-row">
+        <button class="action-button" id="modalOk">OK</button>
+        <button class="action-button outline" data-close-modal>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container"> Vani Kamra </div>
+  </footer>
+
+  <!-- Main JS, connects JS file -->
+  <script src="app.js" defer></script>
+</body>
+</html>
