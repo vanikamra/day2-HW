@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Navigation Menu Example</title>
+  <style>
+    .nav-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      background-color: #333; /* Dark background */
+      overflow: hidden;
+    }
+
+    .nav-item {
+      float: left; /* Horizontal items */
+    }
+
+    .nav-link {
+      display: block;
+      color: white;
+      text-align: center;
+      padding: 14px 16px;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      background-color: #ddd; /* Gray on hover */
+      color: black;
+    }
+
+    /* Responsive Styles (for smaller screens) */
+    @media screen and (max-width: 600px) {
+      .nav-item {
+        float: none;
+        display: block; /* Stack items vertically */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Navigation Menu</h2>
+
+  <ul class="nav-menu">
+    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+    <li class="nav-item"><a class="nav-link" href="#news">News</a></li>
+    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+  </ul>
+
+</body>
+</html>
